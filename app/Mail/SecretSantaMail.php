@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\Models\SecretSanta2025;
+use App\Models\SecretSanta2026;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
@@ -11,13 +11,13 @@ class SecretSantaMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public SecretSanta2025 $santa;
-    public SecretSanta2025 $match;
+    public SecretSanta2026 $santa;
+    public SecretSanta2026 $match;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(SecretSanta2025 $santa, SecretSanta2025 $match)
+    public function __construct(SecretSanta2026 $santa, SecretSanta2026 $match)
     {
         $this->santa = $santa;
         $this->match = $match;

@@ -1,8 +1,8 @@
 <?php
 
 use App\Mail\SecretSantaMail;
-use App\Models\SecretSanta2024;
 use App\Models\SecretSanta2025;
+use App\Models\SecretSanta2026;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,7 +29,7 @@ it('matches everyone, respects address and last-year constraints, and sends emai
     ];
 
     $santas = collect($users)->values()->map(function ($user, $i) use ($addresses) {
-        return SecretSanta2025::factory()->create([
+        return SecretSanta2026::factory()->create([
             'user_id' => $user->id,
             'email' => $user->email,
             'address' => $addresses[$i],
@@ -37,11 +37,11 @@ it('matches everyone, respects address and last-year constraints, and sends emai
     });
 
     // Set up some previous matches so we can assert they're avoided.
-    SecretSanta2024::factory()->create([
+    SecretSanta2025::factory()->create([
         'user_id' => $users[0]->id,
         'match_id' => $users[1]->id,
     ]);
-    SecretSanta2024::factory()->create([
+    SecretSanta2025::factory()->create([
         'user_id' => $users[2]->id,
         'match_id' => $users[3]->id,
     ]);
@@ -50,12 +50,12 @@ it('matches everyone, respects address and last-year constraints, and sends emai
     $this->artisan('secretsantafy')->assertSuccessful();
 
     // Reload santas from DB to see saved match_id values.
-    $santas = SecretSanta2025::with('user')->get();
+    $santas = SecretSanta2026::with('user')->get();
 
     // Ensure everyone got a saved match_id and the matches respect constraints.
     expect($santas->count())->toBe(6);
 
-    $lastYearMap = SecretSanta2024::whereIn('user_id', $santas->pluck('user_id')->toArray())
+    $lastYearMap = SecretSanta2025::whereIn('user_id', $santas->pluck('user_id')->toArray())
         ->get(['user_id', 'match_id'])
         ->pluck('match_id', 'user_id')
         ->toArray();
@@ -92,13 +92,13 @@ it('matches everyone, respects address and last-year constraints, and sends emai
 it('throws when constraints make matching impossible (everyone at same address)', function () {
     $users = User::factory()->count(2)->create();
 
-    SecretSanta2025::factory()->create([
+    SecretSanta2026::factory()->create([
         'user_id' => $users[0]->id,
         'email' => $users[0]->email,
         'address' => 'SAME_ADDRESS',
     ]);
 
-    SecretSanta2025::factory()->create([
+    SecretSanta2026::factory()->create([
         'user_id' => $users[1]->id,
         'email' => $users[1]->email,
         'address' => 'SAME_ADDRESS',
@@ -114,23 +114,23 @@ it('throws when last-year constraint eliminates all possible receivers', functio
     //          and the others live at the same address.
     $users = User::factory()->count(3)->create();
 
-    SecretSanta2025::factory()->create([
+    SecretSanta2026::factory()->create([
         'user_id' => $users[0]->id,
         'email' => $users[0]->email,
         'address' => 'ADDRESS1',
     ]);
-    SecretSanta2025::factory()->create([
+    SecretSanta2026::factory()->create([
         'user_id' => $users[1]->id,
         'email' => $users[1]->email,
         'address' => 'ADDRESS2',
     ]);
-    SecretSanta2025::factory()->create([
+    SecretSanta2026::factory()->create([
         'user_id' => $users[2]->id,
         'email' => $users[2]->email,
         'address' => 'ADDRESS2',
     ]);
 
-    SecretSanta2024::factory()->create([
+    SecretSanta2025::factory()->create([
         'user_id' => $users[0]->id,
         'match_id' => $users[1]->id,
     ]);

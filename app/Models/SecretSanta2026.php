@@ -5,10 +5,11 @@ namespace App\Models;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class SecretSanta2024 extends Model
+class SecretSanta2026 extends Model
 {
-    /** @use HasFactory<\Database\Factories\SecretSanta2024Factory> */
+    /** @use HasFactory<\Database\Factories\SecretSanta2026Factory> */
     use HasFactory;
 
     /**
@@ -16,7 +17,7 @@ class SecretSanta2024 extends Model
      *
      * @var string
      */
-    protected $table = 'secret_santa_2024';
+    protected $table = 'secret_santa_2026';
 
     /**
      * The attributes that are mass assignable.
@@ -34,20 +35,16 @@ class SecretSanta2024 extends Model
 
     /**
      * Get the secret santa record associated with match.
-     *
-     * @return Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function match()
+    public function match(): BelongsTo
     {
-        return $this->belongsTo(SecretSanta2024::class, 'match_id');
+        return $this->belongsTo(SecretSanta2026::class, 'match_id');
     }
 
     /**
      * Get the user record associated with the secret santa.
-     *
-     * @return Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

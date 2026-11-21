@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SecretSanta2025 extends Model
 {
@@ -34,20 +35,16 @@ class SecretSanta2025 extends Model
 
     /**
      * Get the secret santa record associated with match.
-     *
-     * @return Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function match()
+    public function match(): BelongsTo
     {
         return $this->belongsTo(SecretSanta2025::class, 'match_id');
     }
 
     /**
      * Get the user record associated with the secret santa.
-     *
-     * @return Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

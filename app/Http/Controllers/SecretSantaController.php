@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\SecretSanta2025;
+use App\Models\SecretSanta2026;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
@@ -14,16 +14,14 @@ class SecretSantaController extends Controller
      *
      * @var string
      */
-    public const CUTOFF_DATE = 'December 12th 2025';
+    public const CUTOFF_DATE = 'December 11th 2026';
 
     /**
      * Show the secret santa landing page.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index()
     {
-        $secretSantaRecord = SecretSanta2025::with('match')->where('user_id', Auth::id())->first();
+        $secretSantaRecord = SecretSanta2026::with('match')->where('user_id', Auth::id())->first();
 
         if ($secretSantaRecord == null) {
             return redirect()->route('secret-santa.opt-in.get');
@@ -34,12 +32,10 @@ class SecretSantaController extends Controller
 
     /**
      * Show the secret-santa opt-in form.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getOptIn()
     {
-        $secretSantaRecord = SecretSanta2025::firstOrNew(['user_id' => Auth::id()]);
+        $secretSantaRecord = SecretSanta2026::firstOrNew(['user_id' => Auth::id()]);
 
         if ($secretSantaRecord->match_id != null || new Carbon(SecretSantaController::CUTOFF_DATE) < Carbon::now()) {
             return redirect()->route('home');
@@ -50,9 +46,6 @@ class SecretSantaController extends Controller
 
     /**
      * Process the secret-santa opt-in form.
-     *
-     * @param  \Illuminate\Http\Request
-     * @return \Illuminate\Contracts\Support\Renderable
      */
     public function postOptIn(Request $request)
     {
@@ -64,7 +57,7 @@ class SecretSantaController extends Controller
             'message' => 'required|string',
         ]);
 
-        SecretSanta2025::updateOrCreate(
+        SecretSanta2026::updateOrCreate(
             ['user_id' => Auth::id()],
             array_merge(
                 $request->input(),

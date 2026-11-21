@@ -2,12 +2,12 @@
 
 namespace Database\Factories;
 
-use App\Models\SecretSanta2024;
+use App\Models\SecretSanta2026;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class SecretSanta2024Factory extends Factory
+class SecretSanta2026Factory extends Factory
 {
-    protected $model = SecretSanta2024::class;
+    protected $model = SecretSanta2026::class;
 
     public function definition()
     {

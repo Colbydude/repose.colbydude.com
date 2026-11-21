@@ -11,8 +11,6 @@ class LoginController extends Controller
 {
     /**
      * Redirect the user to the Discord authentication page.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function redirectToProvider()
     {
@@ -21,8 +19,6 @@ class LoginController extends Controller
 
     /**
      * Obtain the user information from Discord.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function handleProviderCallback()
     {

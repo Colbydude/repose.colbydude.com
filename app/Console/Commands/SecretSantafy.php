@@ -3,8 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Mail\SecretSantaMail;
-use App\Models\SecretSanta2024;
 use App\Models\SecretSanta2025;
+use App\Models\SecretSanta2026;
 use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
@@ -34,7 +34,7 @@ class SecretSantafy extends Command
     public function handle()
     {
         $this->info("Fetching Secret Santas...");
-        $santas = SecretSanta2025::with('user')->get();
+        $santas = SecretSanta2026::with('user')->get();
 
         $this->info("Matching...");
         $this->matchSantas($santas);
@@ -49,7 +49,7 @@ class SecretSantafy extends Command
      * Shuffle the Secret Santa entries and match them with each other.
      * Continue to reshuffle if people with the same address match with each other.
      *
-     * @param  Illuminate\Support\Collection $santas
+     * @param \Illuminate\Support\Collection $santas
      * @return void
      */
     private function matchSantas(Collection $santas): void
@@ -57,7 +57,7 @@ class SecretSantafy extends Command
         $santaUserIds = $santas->pluck('user_id')->toArray();
         $addressMap = $santas->pluck('address', 'user_id');
 
-        $lastYearRecords = SecretSanta2024::whereIn('user_id', $santaUserIds)
+        $lastYearRecords = SecretSanta2025::whereIn('user_id', $santaUserIds)
             ->get(['id', 'user_id', 'match_id']);
         $lastYearMatches = $lastYearRecords->pluck('match_id', 'id')->toArray();
 
@@ -102,7 +102,7 @@ class SecretSantafy extends Command
     /**
      * Send out emails to let users know they've been matched for Secret Santa.
      *
-     * @param  Illuminate\Support\Collection $santas
+     * @param \Illuminate\Support\Collection $santas
      * @return void
      */
     private function sendMatchEmails(Collection $santas): void
