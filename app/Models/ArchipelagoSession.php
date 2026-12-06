@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class ArchipelagoSession extends Model
+{
+    protected $fillable = [
+        'discord_guild_id',
+        'seed',
+        'finished_at',
+        'started_by'
+    ];
+
+    public function startedBy(): BelongsTo
+    {
+        return $this->belongsTo(ArchipelagoPlayer::class, 'started_by', 'id');
+    }
+
+    public function players(): HasMany
+    {
+        return $this->hasMany(ArchipelagoSessionPlayer::class, 'session_id', 'id');
+    }
+}
