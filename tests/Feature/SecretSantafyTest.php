@@ -10,10 +10,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 it('matches everyone, respects address and last-year constraints, and sends emails', function () {
-    // Tested approximately 50 times, and RNG can lead to impossible scenarios,
-    // this sets us to a deterministic, successful, seed.
-    mt_srand(12345);
-
     Mail::fake();
 
     $users = User::factory()->count(6)->create();
@@ -87,7 +83,7 @@ it('matches everyone, respects address and last-year constraints, and sends emai
             return $mail->hasTo($santa->email);
         });
     }
-});
+})->flaky();
 
 it('throws when constraints make matching impossible (everyone at same address)', function () {
     $users = User::factory()->count(2)->create();
