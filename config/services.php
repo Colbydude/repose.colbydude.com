@@ -27,4 +27,8 @@ return [
         'scheme' => 'https',
     ],
 
+    'steamgriddb' => [
+        'key' => env('STEAMGRIDDB_API_KEY')
+    ]
+
 ];

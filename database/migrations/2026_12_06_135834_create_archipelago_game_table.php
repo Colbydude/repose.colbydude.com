@@ -21,9 +21,9 @@ return new class extends Migration
             $table->string('archipelago_name');
             $table->string('official_name')->nullable();
             $table->string('steamgrid_id')->nullable();
-            $table->string('boxart_path')->nullable();
-            $table->string('logo_path')->nullable();
-            $table->string('icon_path')->nullable();
+            $table->integer('boxart_override_id')->nullable();
+            $table->integer('logo_override_id')->nullable();
+            $table->integer('icon_override_id')->nullable();
             $table->timestamps();
         });
 
