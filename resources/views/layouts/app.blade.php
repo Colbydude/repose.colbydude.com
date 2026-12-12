@@ -36,7 +36,7 @@
 
         <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.ts'])
     </head>
     <body class="font-sans antialiased">
         <div class="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
