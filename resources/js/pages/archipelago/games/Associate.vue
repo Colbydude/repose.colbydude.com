@@ -116,9 +116,9 @@ function associate(candidate: SteamGridCandidate): void {
 
 <template>
     <ArchipelagoLayout>
-        <Container class="py-8 lg:py-12">
+        <Container>
             <header
-                class="mb-8 flex flex-col gap-5 border-b border-gray-200 dark:border-white/10 pb-7 sm:flex-row sm:items-end sm:justify-between"
+                class="mb-8 flex flex-col gap-5 border-b border-gray-200 pb-7 sm:flex-row sm:items-end sm:justify-between dark:border-white/10"
             >
                 <div>
                     <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">

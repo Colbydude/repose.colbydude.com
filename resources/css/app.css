@@ -73,7 +73,7 @@
     --info-foreground: var(--color-blue-800);
     --success: var(--color-green-50);
     --success-foreground: var(--color-green-800);
-    --border: oklch(0.922 0 0);
+    --border: var(--color-gray-200);
     --input: oklch(0.922 0 0);
     --ring: var(--color-indigo-600);
 
@@ -101,7 +101,7 @@
     --info-foreground: var(--color-blue-200);
     --success: --alpha(var(--color-green-500) / 10%);
     --success-foreground: var(--color-green-800);
-    --border: var(--color-gray-300);
+    --border: --alpha(var(--color-white) / 10%);
     --input: var(--color-gray-500);
     --ring: var(--color-indigo-600);
 }

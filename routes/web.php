@@ -26,4 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::get('secret-santa', [SecretSantaController::class, 'index'])->name('secret-santa.index');
     Route::get('secret-santa/opt-in', [SecretSantaController::class, 'getOptIn'])->name('secret-santa.opt-in.get');
     Route::post('secret-santa/opt-in', [SecretSantaController::class, 'postOptIn'])->name('secret-santa.opt-in.post');
+
+    Route::inertia('settings/appearance', 'settings/Appearance')->name('appearance.edit');
+    Route::redirect('settings', '/settings/appearance');
 });

@@ -36,16 +36,20 @@ defineProps<{
     <Head :title="`${player.name} | Archipelago`" />
     <ArchipelagoLayout>
         <div
-            class="border-b border-indigo-400/10 bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 text-white"
+            class="border-b border-indigo-400/10 bg-linear-to-br from-slate-100 via-slate-200 to-indigo-200 text-inherit dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950"
         >
             <Container class="pt-10 pb-10 sm:pb-12">
-                <p class="text-xs font-bold tracking-[0.18em] text-indigo-300 uppercase">
+                <p
+                    class="text-xs font-bold tracking-[0.18em] text-indigo-700 uppercase dark:text-indigo-300"
+                >
                     Archipelago Player Profile
                 </p>
                 <div class="mt-6 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
                     <div class="flex items-center gap-5">
                         <Avatar class="size-20 border-2 border-white/20 shadow-xl sm:size-24">
-                            <AvatarFallback class="bg-indigo-500 text-3xl font-semibold text-white">
+                            <AvatarFallback
+                                class="bg-indigo-500 text-3xl font-semibold text-black dark:text-white"
+                            >
                                 {{ player.name.slice(0, 1).toUpperCase() }}
                             </AvatarFallback>
                         </Avatar>
@@ -59,7 +63,7 @@ defineProps<{
                     </div>
                     <section aria-labelledby="top-games-title" class="w-full max-w-md">
                         <h2 id="top-games-title" class="text-sm font-semibold">Top 3 Games</h2>
-                        <p v-if="topGames.length === 0" class="mt-4 text-sm text-slate-300">
+                        <p v-if="topGames.length === 0" class="mt-4 text-sm text-muted-foreground">
                             No games played yet.
                         </p>
                         <ol v-else class="mt-4 grid grid-cols-3 gap-3">
@@ -73,7 +77,7 @@ defineProps<{
                                     <p class="text-sm font-semibold wrap-break-word">
                                         {{ game.name }}
                                     </p>
-                                    <p class="mt-1 text-xs text-slate-300">
+                                    <p class="mt-1 text-xs text-muted-foreground">
                                         {{ game.sessionCount }}
                                         {{ game.sessionCount === 1 ? 'session' : 'sessions' }}
                                     </p>
@@ -85,7 +89,7 @@ defineProps<{
             </Container>
         </div>
 
-        <Container class="grid gap-6 py-8 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] lg:py-10">
+        <Container class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
             <section aria-labelledby="sessions-title">
                 <Card class="bg-transparent text-inherit">
                     <CardHeader>
@@ -135,7 +139,7 @@ defineProps<{
                                     <li
                                         v-for="slot in session.slots"
                                         :key="slot.id"
-                                        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg bg-card text-card-foreground px-3 py-2 text-sm"
+                                        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg bg-card px-3 py-2 text-sm text-card-foreground"
                                     >
                                         <span class="flex min-w-0 items-center gap-3">
                                             <GameBoxart :src="slot.boxartUrl" class="h-12 w-8" />
