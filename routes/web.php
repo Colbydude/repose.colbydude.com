@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\ArchipelagoGameAssociationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SecretSantaController;
+use App\Http\Middleware\EnsureDiscordAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -11,6 +13,12 @@ Route::get('login', [LoginController::class, 'redirectToProvider'])->name('login
 Route::get('login/callback', [LoginController::class, 'handleProviderCallback'])->name('login-callback');
 
 Route::middleware('auth')->group(function () {
+    Route::middleware(EnsureDiscordAdmin::class)->group(function () {
+        Route::get('archipelago/games/associate', [ArchipelagoGameAssociationController::class, 'index'])->name('archipelago.games.associate');
+        Route::get('archipelago/games/steamgrid-search', [ArchipelagoGameAssociationController::class, 'search'])->name('archipelago.games.steamgrid-search');
+        Route::post('archipelago/games/{game}/associate', [ArchipelagoGameAssociationController::class, 'associate'])->name('archipelago.games.associate.update');
+    });
+
     Route::get('secret-santa', [SecretSantaController::class, 'index'])->name('secret-santa.index');
     Route::get('secret-santa/opt-in', [SecretSantaController::class, 'getOptIn'])->name('secret-santa.opt-in.get');
     Route::post('secret-santa/opt-in', [SecretSantaController::class, 'postOptIn'])->name('secret-santa.opt-in.post');

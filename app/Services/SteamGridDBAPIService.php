@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
+use RuntimeException;
 
 class SteamGridDBAPIService
 {
@@ -13,7 +14,13 @@ class SteamGridDBAPIService
 
     public function __construct()
     {
-        $this->apiKey = config('services.steamgriddb.key');
+        $apiKey = config('services.steamgriddb.key');
+
+        if (! is_string($apiKey) || $apiKey === '') {
+            throw new RuntimeException('The SteamGridDB API key is not configured.');
+        }
+
+        $this->apiKey = $apiKey;
     }
 
     /**
@@ -40,9 +47,7 @@ class SteamGridDBAPIService
      */
     public function searchGame(string $search): Collection
     {
-        $response = Http::withToken($this->apiKey)->get("{$this->baseUri}/search/autocomplete/{$search}");
-
-        return collect($response['data']);
+        return $this->getData("{$this->baseUri}/search/autocomplete/" . rawurlencode($search));
     }
 
     /**
@@ -50,9 +55,7 @@ class SteamGridDBAPIService
      */
     public function getGrids(int $gameId, ?array $query = null): Collection
     {
-        $response = Http::withToken($this->apiKey)->get("{$this->baseUri}/grids/game/{$gameId}", $query);
-
-        return collect($response['data']);
+        return $this->getData("{$this->baseUri}/grids/game/{$gameId}", $query);
     }
 
     /**
@@ -60,9 +63,7 @@ class SteamGridDBAPIService
      */
     public function getIcons(int $gameId, ?array $query = null): Collection
     {
-        $response = Http::withToken($this->apiKey)->get("{$this->baseUri}/icons/game/{$gameId}", $query);
-
-        return collect($response['data']);
+        return $this->getData("{$this->baseUri}/icons/game/{$gameId}", $query);
     }
 
     /**
@@ -70,8 +71,21 @@ class SteamGridDBAPIService
      */
     public function getLogos(int $gameId, ?array $query = null): Collection
     {
-        $response = Http::withToken($this->apiKey)->get("{$this->baseUri}/logos/game/{$gameId}", $query);
+        return $this->getData("{$this->baseUri}/logos/game/{$gameId}", $query);
+    }
 
-        return collect($response['data']);
+    /**
+     * Get a simple GET call to the SteamGridDB API and return the data as a collection.
+     */
+    private function getData(string $url, ?array $query = null): Collection
+    {
+        $response = Http::withToken($this->apiKey)->get($url, $query)->throw();
+        $data = $response->json('data');
+
+        if (! is_array($data)) {
+            throw new RuntimeException('SteamGridDB returned an invalid response.');
+        }
+
+        return collect($data);
     }
 }
