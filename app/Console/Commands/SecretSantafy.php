@@ -48,6 +48,8 @@ class SecretSantafy extends Command
     /**
      * Shuffle the Secret Santa entries and match them with each other.
      * Continue to reshuffle if people with the same address match with each other.
+     *
+     * @param  Collection<int, SecretSanta2026>  $santas
      */
     private function matchSantas(Collection $santas): void
     {
@@ -60,7 +62,7 @@ class SecretSantafy extends Command
 
         // Finalize to array to santa_user_id: match_user_id.
         foreach ($lastYearMatches as $santaUserId => $matchId) {
-            $matchRecord = $lastYearRecords->find($matchId);
+            $matchRecord = $lastYearRecords->firstWhere('id', $matchId);
 
             if ($matchRecord != null) {
                 $lastYearMatches[$santaUserId] = $matchRecord->user_id;
@@ -99,6 +101,8 @@ class SecretSantafy extends Command
 
     /**
      * Send out emails to let users know they've been matched for Secret Santa.
+     *
+     * @param  Collection<int, SecretSanta2026>  $santas
      */
     private function sendMatchEmails(Collection $santas): void
     {

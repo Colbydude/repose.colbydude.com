@@ -16,16 +16,25 @@ class ArchipelagoSessionPlayer extends Model
         'finished_at',
     ];
 
+    /**
+     * @return BelongsTo<ArchipelagoPlayerGame, $this>
+     */
     public function game(): BelongsTo
     {
         return $this->belongsTo(ArchipelagoPlayerGame::class, 'game_id', 'id');
     }
 
+    /**
+     * @return BelongsTo<ArchipelagoPlayer, $this>
+     */
     public function player(): BelongsTo
     {
         return $this->belongsTo(ArchipelagoPlayer::class, 'player_id', 'id');
     }
 
+    /**
+     * @return BelongsTo<ArchipelagoSession, $this>
+     */
     public function session(): BelongsTo
     {
         return $this->belongsTo(ArchipelagoSession::class, 'session_id', 'id');

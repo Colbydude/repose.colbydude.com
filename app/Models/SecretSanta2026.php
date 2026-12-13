@@ -35,6 +35,8 @@ class SecretSanta2026 extends Model
 
     /**
      * Get the secret santa record associated with match.
+     *
+     * @return BelongsTo<SecretSanta2026, $this>
      */
     public function match(): BelongsTo
     {
@@ -43,6 +45,8 @@ class SecretSanta2026 extends Model
 
     /**
      * Get the user record associated with the secret santa.
+     *
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {

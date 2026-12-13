@@ -26,7 +26,7 @@ class SteamGridDBAPIService
     /**
      * Download the first boxart, logo, and icon for the given gameId.
      */
-    public function downloadImagesForGame(int $gameId): void
+    public function downloadImagesForGame(string $gameId): void
     {
         // Download Boxart Grid.
         $boxarts = $this->getGrids($gameId, ['dimensions' => '600x900']);
@@ -44,6 +44,8 @@ class SteamGridDBAPIService
 
     /**
      * @see https://www.steamgriddb.com/api/v2#/search/searchgrids
+     *
+     * @return Collection<array-key, array<array-key, mixed>>
      */
     public function searchGame(string $search): Collection
     {
@@ -52,30 +54,42 @@ class SteamGridDBAPIService
 
     /**
      * @see https://www.steamgriddb.com/api/v2#/grids/getgridsbygameid
+     *
+     * @param  array<string, string|int|float|bool>|null  $query
+     * @return Collection<array-key, array<array-key, mixed>>
      */
-    public function getGrids(int $gameId, ?array $query = null): Collection
+    public function getGrids(string $gameId, ?array $query = null): Collection
     {
         return $this->getData("{$this->baseUri}/grids/game/{$gameId}", $query);
     }
 
     /**
      * @see https://www.steamgriddb.com/api/v2#/icons/geticonsbygameid
+     *
+     * @param  array<string, string|int|float|bool>|null  $query
+     * @return Collection<array-key, array<array-key, mixed>>
      */
-    public function getIcons(int $gameId, ?array $query = null): Collection
+    public function getIcons(string $gameId, ?array $query = null): Collection
     {
         return $this->getData("{$this->baseUri}/icons/game/{$gameId}", $query);
     }
 
     /**
      * @see https://www.steamgriddb.com/api/v2#/logos/getlogosbygameid
+     *
+     * @param  array<string, string|int|float|bool>|null  $query
+     * @return Collection<array-key, array<array-key, mixed>>
      */
-    public function getLogos(int $gameId, ?array $query = null): Collection
+    public function getLogos(string $gameId, ?array $query = null): Collection
     {
         return $this->getData("{$this->baseUri}/logos/game/{$gameId}", $query);
     }
 
     /**
      * Get a simple GET call to the SteamGridDB API and return the data as a collection.
+     *
+     * @param  array<string, string|int|float|bool>|null  $query
+     * @return Collection<array-key, array<array-key, mixed>>
      */
     private function getData(string $url, ?array $query = null): Collection
     {

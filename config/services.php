@@ -1,5 +1,7 @@
 <?php
 
+$discordAdminIds = (string) env('DISCORD_ADMIN_IDS', '');
+
 return [
 
     /*
@@ -15,7 +17,7 @@ return [
     */
 
     'discord' => [
-        'admin_ids' => explode(',', env('DISCORD_ADMIN_IDS', '')),
+        'admin_ids' => explode(',', $discordAdminIds),
         'client_id' => env('DISCORD_CLIENT_ID'),
         'client_secret' => env('DISCORD_CLIENT_SECRET'),
         'redirect' => env('DISCORD_REDIRECT_URI'),

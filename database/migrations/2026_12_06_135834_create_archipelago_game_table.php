@@ -33,7 +33,7 @@ return new class extends Migration
 
         // Populate existing games.
         $now = Carbon::now();
-        $games = ArchipelagoPlayerGame::all()->pluck('name')->unique()->map(function ($name) use ($now) {
+        $games = ArchipelagoPlayerGame::query()->distinct()->pluck('name')->map(function ($name) use ($now) {
             return ['archipelago_name' => $name, 'created_at' => $now, 'updated_at' => $now];
         });
 

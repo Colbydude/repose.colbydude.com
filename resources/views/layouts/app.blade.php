@@ -19,24 +19,13 @@
             })();
         </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
-        <style>
-            html {
-                background-color: oklch(1 0 0);
-            }
-
-            html.dark {
-                background-color: oklch(0.145 0 0);
-            }
-        </style>
-
         <title>{{ config('app.name', 'Colbydude\'s Repose') }}</title>
 
         <link rel="icon" href="/favicon.ico" sizes="any">
 
         <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
 
-        @vite(['resources/css/app.css', 'resources/js/app.ts'])
+        @vite(['resources/css/app.css'])
     </head>
     <body class="font-sans antialiased">
         <div class="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">

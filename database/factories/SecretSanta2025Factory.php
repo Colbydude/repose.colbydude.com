@@ -5,6 +5,9 @@ namespace Database\Factories;
 use App\Models\SecretSanta2025;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<SecretSanta2025>
+ */
 class SecretSanta2025Factory extends Factory
 {
     protected $model = SecretSanta2025::class;

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\SecretSanta2026;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,7 +21,7 @@ class SecretSantaController extends Controller
     /**
      * Show the secret santa landing page.
      */
-    public function index()
+    public function index(): View|RedirectResponse
     {
         $secretSantaRecord = SecretSanta2026::with('match')->where('user_id', Auth::id())->first();
 
@@ -33,7 +35,7 @@ class SecretSantaController extends Controller
     /**
      * Show the secret-santa opt-in form.
      */
-    public function getOptIn()
+    public function getOptIn(): View|RedirectResponse
     {
         $secretSantaRecord = SecretSanta2026::firstOrNew(['user_id' => Auth::id()]);
 
@@ -47,7 +49,7 @@ class SecretSantaController extends Controller
     /**
      * Process the secret-santa opt-in form.
      */
-    public function postOptIn(Request $request)
+    public function postOptIn(Request $request): RedirectResponse
     {
         $request->validate([
             'first_name' => 'required|string|max:255',

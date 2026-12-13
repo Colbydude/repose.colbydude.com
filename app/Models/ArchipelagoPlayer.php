@@ -12,11 +12,15 @@ class ArchipelagoPlayer extends Model
         'discord_username',
     ];
 
+    /**
+     * @return HasMany<ArchipelagoPlayerGame, $this>
+     */
     public function games(): HasMany
     {
         return $this->hasMany(ArchipelagoPlayerGame::class, 'player_id', 'id');
     }
 
+    /** @return HasMany<ArchipelagoSessionPlayer, $this> */
     public function sessionPlayers(): HasMany
     {
         return $this->hasMany(ArchipelagoSessionPlayer::class, 'player_id', 'id');

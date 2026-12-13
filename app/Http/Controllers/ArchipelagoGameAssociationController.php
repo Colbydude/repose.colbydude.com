@@ -59,7 +59,7 @@ class ArchipelagoGameAssociationController extends Controller
 
         $results = $steamGridDB->searchGame($validated['query'])
             ->map(function (array $result) use ($steamGridDB) {
-                $grids = $steamGridDB->getGrids((int) $result['id'], ['dimensions' => '600x900']);
+                $grids = $steamGridDB->getGrids((string) $result['id'], ['dimensions' => '600x900']);
                 $boxart = $grids->first();
 
                 return [

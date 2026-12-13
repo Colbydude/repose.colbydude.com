@@ -16,7 +16,7 @@ class DownloadSteamGridImages extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(): void
     {
         $service = new SteamGridDBAPIService;
         $games = ArchipelagoGame::whereNotNull('steamgrid_id')->get();

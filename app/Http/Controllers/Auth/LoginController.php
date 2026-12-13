@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class LoginController extends Controller
 {
     /**
      * Redirect the user to the Discord authentication page.
      */
-    public function redirectToProvider()
+    public function redirectToProvider(): Response
     {
         return Socialite::driver('discord')->redirect();
     }
@@ -20,14 +22,14 @@ class LoginController extends Controller
     /**
      * Obtain the user information from Discord.
      */
-    public function handleProviderCallback()
+    public function handleProviderCallback(): RedirectResponse
     {
         $discordUser = Socialite::driver('discord')->user();
 
         $user = User::updateOrCreate([
-            'discord_id' => $discordUser->id,
+            'discord_id' => $discordUser->getId(),
         ], [
-            'username' => $discordUser->user['username'],
+            'username' => $discordUser->getNickname(),
             'email' => $discordUser->getEmail(),
             'discord_id' => $discordUser->getId(),
         ]);

@@ -15,11 +15,17 @@ class ArchipelagoSession extends Model
         'started_by',
     ];
 
+    /**
+     * @return BelongsTo<ArchipelagoPlayer, $this>
+     */
     public function startedBy(): BelongsTo
     {
         return $this->belongsTo(ArchipelagoPlayer::class, 'started_by', 'id');
     }
 
+    /**
+     * @return HasMany<ArchipelagoSessionPlayer, $this>
+     */
     public function players(): HasMany
     {
         return $this->hasMany(ArchipelagoSessionPlayer::class, 'session_id', 'id');
