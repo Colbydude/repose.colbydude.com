@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\SecretSanta2026;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SecretSantaController extends Controller
 {

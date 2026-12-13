@@ -33,13 +33,13 @@ class SecretSantafy extends Command
      */
     public function handle()
     {
-        $this->info("Fetching Secret Santas...");
+        $this->info('Fetching Secret Santas...');
         $santas = SecretSanta2026::with('user')->get();
 
-        $this->info("Matching...");
+        $this->info('Matching...');
         $this->matchSantas($santas);
 
-        $this->info("Sending emails...");
+        $this->info('Sending emails...');
         $this->sendMatchEmails($santas);
 
         return 0;
@@ -48,9 +48,6 @@ class SecretSantafy extends Command
     /**
      * Shuffle the Secret Santa entries and match them with each other.
      * Continue to reshuffle if people with the same address match with each other.
-     *
-     * @param \Illuminate\Support\Collection $santas
-     * @return void
      */
     private function matchSantas(Collection $santas): void
     {
@@ -65,8 +62,9 @@ class SecretSantafy extends Command
         foreach ($lastYearMatches as $santaUserId => $matchId) {
             $matchRecord = $lastYearRecords->find($matchId);
 
-            if ($matchRecord != null)
+            if ($matchRecord != null) {
                 $lastYearMatches[$santaUserId] = $matchRecord->user_id;
+            }
         }
 
         $matches = [];
@@ -76,11 +74,11 @@ class SecretSantafy extends Command
             $validReceivers = $remainingReceivers->filter(function ($receiverId) use ($santaUserId, $addressMap, $lastYearMatches) {
                 return $santaUserId !== $receiverId // Avoid self-match
                     && $addressMap[$santaUserId] !== $addressMap[$receiverId] // Avoid matching same address
-                    && (!isset($lastYearMatches[$santaUserId]) || $lastYearMatches[$santaUserId] !== $receiverId); // Avoid last year's match
+                    && (! isset($lastYearMatches[$santaUserId]) || $lastYearMatches[$santaUserId] !== $receiverId); // Avoid last year's match
             });
 
             if ($validReceivers->isEmpty()) {
-                throw new Exception("Unable to find valid matches. Adjust constraints or data.");
+                throw new Exception('Unable to find valid matches. Adjust constraints or data.');
             }
 
             // Pick a random valid receiver.
@@ -88,10 +86,10 @@ class SecretSantafy extends Command
             $matches[$santaUserId] = $matchId;
 
             // Remove the chosen receiver from the pool.
-            $remainingReceivers = $remainingReceivers->reject(fn($id) => $id === $matchId);
+            $remainingReceivers = $remainingReceivers->reject(fn ($id) => $id === $matchId);
         }
 
-        $this->info("Writing matches to DB...");
+        $this->info('Writing matches to DB...');
 
         foreach ($santas as $santa) {
             $santa->match_id = $santas->firstWhere('user_id', $matches[$santa->user_id])->id;
@@ -101,9 +99,6 @@ class SecretSantafy extends Command
 
     /**
      * Send out emails to let users know they've been matched for Secret Santa.
-     *
-     * @param \Illuminate\Support\Collection $santas
-     * @return void
      */
     private function sendMatchEmails(Collection $santas): void
     {

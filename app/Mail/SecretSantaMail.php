@@ -12,6 +12,7 @@ class SecretSantaMail extends Mailable
     use Queueable, SerializesModels;
 
     public SecretSanta2026 $santa;
+
     public SecretSanta2026 $match;
 
     /**

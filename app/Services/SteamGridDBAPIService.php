@@ -47,7 +47,7 @@ class SteamGridDBAPIService
      */
     public function searchGame(string $search): Collection
     {
-        return $this->getData("{$this->baseUri}/search/autocomplete/" . rawurlencode($search));
+        return $this->getData("{$this->baseUri}/search/autocomplete/".rawurlencode($search));
     }
 
     /**

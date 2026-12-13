@@ -13,7 +13,7 @@ class EnsureDiscordAdmin
         $discordId = $request->user()->discord_id;
         $adminDiscordIds = config('services.discord.admin_ids', []);
 
-        abort_if(!in_array($discordId, $adminDiscordIds), 403);
+        abort_if(! in_array($discordId, $adminDiscordIds), 403);
 
         return $next($request);
     }

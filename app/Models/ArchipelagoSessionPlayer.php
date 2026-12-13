@@ -13,7 +13,7 @@ class ArchipelagoSessionPlayer extends Model
         'game_id',
         'slot',
         'status',
-        'finished_at'
+        'finished_at',
     ];
 
     public function game(): BelongsTo

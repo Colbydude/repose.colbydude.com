@@ -18,7 +18,7 @@ class DownloadSteamGridImages extends Command
      */
     public function handle()
     {
-        $service = new SteamGridDBAPIService();
+        $service = new SteamGridDBAPIService;
         $games = ArchipelagoGame::whereNotNull('steamgrid_id')->get();
 
         Storage::disk('public')->makeDirectory('boxarts');

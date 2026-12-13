@@ -17,7 +17,7 @@ class AssociateGamesSteamGrid extends Command
      */
     public function handle()
     {
-        $service = new SteamGridDBAPIService();
+        $service = new SteamGridDBAPIService;
         $games = ArchipelagoGame::whereNull('steamgrid_id')->get();
 
         foreach ($games as $game) {
@@ -27,6 +27,7 @@ class AssociateGamesSteamGrid extends Command
 
             if ($response->count() == 0) {
                 $this->line("No results for {$game->archipelago_name}!");
+
                 continue;
             }
 

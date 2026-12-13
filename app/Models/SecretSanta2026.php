@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use App\Models\User;
+use Database\Factories\SecretSanta2026Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SecretSanta2026 extends Model
 {
-    /** @use HasFactory<\Database\Factories\SecretSanta2026Factory> */
+    /** @use HasFactory<SecretSanta2026Factory> */
     use HasFactory;
 
     /**

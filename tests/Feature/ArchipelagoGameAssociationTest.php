@@ -26,7 +26,7 @@ it('shows only unlinked games to authenticated users', function () {
         ->assertOk()
         ->assertDontSee('name="csrf-token"')
         ->assertInertia(
-            fn(Assert $page) => $page
+            fn (Assert $page) => $page
                 ->component('archipelago/games/Associate')
                 ->has('games', 1)
                 ->where('games.0.id', $unlinkedGame->id)
@@ -39,7 +39,7 @@ it('searches SteamGridDB and includes a boxart preview', function () {
 
     $user = User::factory()->create(['discord_id' => '123456789012345678']);
     $game = ArchipelagoGame::create(['archipelago_name' => 'A Link to the Past']);
-    $data = collect(range(1, 12))->map(fn($id) => [
+    $data = collect(range(1, 12))->map(fn ($id) => [
         'id' => $id,
         'name' => "Game {$id}",
     ])->all();
@@ -71,7 +71,7 @@ it('surfaces SteamGridDB API failures instead of returning empty results', funct
         'www.steamgriddb.com/api/v2/search/autocomplete/*' => Http::response([], 503),
     ]);
 
-    expect(fn() => app(SteamGridDBAPIService::class)->searchGame('Zelda'))
+    expect(fn () => app(SteamGridDBAPIService::class)->searchGame('Zelda'))
         ->toThrow(RequestException::class);
 });
 

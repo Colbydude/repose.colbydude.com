@@ -9,7 +9,7 @@ class ArchipelagoPlayer extends Model
 {
     protected $fillable = [
         'discord_id',
-        'discord_username'
+        'discord_username',
     ];
 
     public function games(): HasMany

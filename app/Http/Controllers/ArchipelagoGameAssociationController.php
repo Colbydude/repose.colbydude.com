@@ -38,7 +38,7 @@ class ArchipelagoGameAssociationController extends Controller
         $games = ArchipelagoGame::whereNull('steamgrid_id')
             ->orderBy('archipelago_name')
             ->get(['id', 'archipelago_name'])
-            ->map(fn(ArchipelagoGame $game) => [
+            ->map(fn (ArchipelagoGame $game) => [
                 'id' => $game->id,
                 'name' => $game->archipelago_name,
             ]);

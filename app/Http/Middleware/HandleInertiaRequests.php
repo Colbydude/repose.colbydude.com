@@ -41,7 +41,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
-            'status' => fn() => $request->session()->get('status'),
+            'status' => fn () => $request->session()->get('status'),
         ];
     }
 }

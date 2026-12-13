@@ -4,8 +4,8 @@ use App\Mail\SecretSantaMail;
 use App\Models\SecretSanta2025;
 use App\Models\SecretSanta2026;
 use App\Models\User;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 
 uses(RefreshDatabase::class);
 
@@ -101,7 +101,7 @@ it('throws when constraints make matching impossible (everyone at same address)'
     ]);
 
     $this->assertThrows(
-        fn() => $this->artisan('secretsantafy')
+        fn () => $this->artisan('secretsantafy')
     );
 });
 
@@ -132,6 +132,6 @@ it('throws when last-year constraint eliminates all possible receivers', functio
     ]);
 
     $this->assertThrows(
-        fn() => $this->artisan('secretsantafy')
+        fn () => $this->artisan('secretsantafy')
     );
 });

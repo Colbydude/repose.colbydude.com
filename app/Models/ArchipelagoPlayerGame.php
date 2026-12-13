@@ -11,7 +11,7 @@ class ArchipelagoPlayerGame extends Model
         'player_id',
         'name',
         'completions',
-        'releases'
+        'releases',
     ];
 
     public function player(): BelongsTo

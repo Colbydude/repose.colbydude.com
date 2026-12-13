@@ -25,11 +25,11 @@ class LoginController extends Controller
         $discordUser = Socialite::driver('discord')->user();
 
         $user = User::updateOrCreate([
-            'discord_id' => $discordUser->id
+            'discord_id' => $discordUser->id,
         ], [
             'username' => $discordUser->user['username'],
             'email' => $discordUser->getEmail(),
-            'discord_id' => $discordUser->getId()
+            'discord_id' => $discordUser->getId(),
         ]);
 
         Auth::login($user);

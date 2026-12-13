@@ -44,7 +44,7 @@ return new class extends Migration
             DB::table('archipelago_player_games')
                 ->join('archipelago_games', 'archipelago_player_games.name', '=', 'archipelago_games.archipelago_name')
                 ->update([
-                    'archipelago_player_games.game_id' => DB::raw('archipelago_games.id')
+                    'archipelago_player_games.game_id' => DB::raw('archipelago_games.id'),
                 ]);
         }
 

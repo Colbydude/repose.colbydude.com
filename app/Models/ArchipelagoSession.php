@@ -12,7 +12,7 @@ class ArchipelagoSession extends Model
         'discord_guild_id',
         'seed',
         'finished_at',
-        'started_by'
+        'started_by',
     ];
 
     public function startedBy(): BelongsTo
