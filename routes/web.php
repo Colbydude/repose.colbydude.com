@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArchipelagoGameAssociationController;
+use App\Http\Controllers\ArchipelagoProfileController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SecretSantaController;
@@ -13,6 +14,9 @@ Route::get('login', [LoginController::class, 'redirectToProvider'])->name('login
 Route::get('login/callback', [LoginController::class, 'handleProviderCallback'])->name('login-callback');
 
 Route::middleware('auth')->group(function () {
+    Route::get('archipelago/profile', [ArchipelagoProfileController::class, 'mine'])->name('archipelago.profile');
+    Route::get('archipelago/players/{player}', [ArchipelagoProfileController::class, 'show'])->name('archipelago.players.show');
+
     Route::middleware(EnsureDiscordAdmin::class)->group(function () {
         Route::get('archipelago/games/associate', [ArchipelagoGameAssociationController::class, 'index'])->name('archipelago.games.associate');
         Route::get('archipelago/games/steamgrid-search', [ArchipelagoGameAssociationController::class, 'search'])->name('archipelago.games.steamgrid-search');

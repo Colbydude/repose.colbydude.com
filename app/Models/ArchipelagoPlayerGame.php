@@ -21,4 +21,12 @@ class ArchipelagoPlayerGame extends Model
     {
         return $this->belongsTo(ArchipelagoPlayer::class, 'player_id', 'id');
     }
+
+    /**
+     * @return BelongsTo<ArchipelagoGame, $this>
+     */
+    public function game(): BelongsTo
+    {
+        return $this->belongsTo(ArchipelagoGame::class, 'game_id', 'id');
+    }
 }

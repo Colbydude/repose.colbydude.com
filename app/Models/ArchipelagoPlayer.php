@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ArchipelagoPlayer extends Model
@@ -20,9 +21,24 @@ class ArchipelagoPlayer extends Model
         return $this->hasMany(ArchipelagoPlayerGame::class, 'player_id', 'id');
     }
 
-    /** @return HasMany<ArchipelagoSessionPlayer, $this> */
+    /**
+     * @return HasMany<ArchipelagoSessionPlayer, $this>
+     */
     public function sessionPlayers(): HasMany
     {
         return $this->hasMany(ArchipelagoSessionPlayer::class, 'player_id', 'id');
+    }
+
+    /**
+     * @return BelongsToMany<ArchipelagoSession, $this>
+     */
+    public function sessions(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            ArchipelagoSession::class,
+            'archipelago_session_players',
+            'player_id',
+            'session_id',
+        );
     }
 }

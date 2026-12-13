@@ -63,8 +63,8 @@
     --primary-foreground: oklch(0.985 0 0);
     --secondary: var(--color-gray-500);
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --muted: --alpha(var(--color-gray-700) / 10%);
+    --muted-foreground: var(--color-gray-500);
     --accent: var(--color-indigo-600);
     --accent-foreground: var(--color-indigo-50);
     --destructive: var(--color-red-50);
@@ -91,8 +91,8 @@
     --primary-foreground: oklch(0.985 0 0);
     --secondary: var(--color-gray-500);
     --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
+    --muted: --alpha(var(--color-gray-700) / 10%);
+    --muted-foreground: var(--color-gray-500);
     --accent: var(--color-indigo-600);
     --accent-foreground: var(--color-indigo-50);
     --destructive: --alpha(var(--color-red-500) / 15%);
