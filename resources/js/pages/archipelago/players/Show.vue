@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/vue3';
 import { CalendarDays, Gamepad2, Rocket } from '@lucide/vue';
 
 import GameBoxart from '@/components/archipelago/games/GameBoxart.vue';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
@@ -11,7 +11,7 @@ import { formatDate } from '@/lib/utils';
 import Container from '@/components/ui/container/Container.vue';
 
 defineProps<{
-    player: { id: number; name: string };
+    player: { id: number; name: string; avatar: string | null };
     sessionCount: number;
     gameCount: number;
     sessions: {
@@ -33,7 +33,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head :title="`${player.name} | Archipelago`" />
+    <Head :title="`${player.name} Archipelago Profile`" />
     <ArchipelagoLayout>
         <div
             class="border-b border-indigo-400/10 bg-linear-to-br from-slate-100 via-slate-200 to-indigo-200 text-inherit dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950"
@@ -47,6 +47,11 @@ defineProps<{
                 <div class="mt-6 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
                     <div class="flex items-center gap-5">
                         <Avatar class="size-20 border-2 border-white/20 shadow-xl sm:size-24">
+                            <AvatarImage
+                                v-if="player.avatar"
+                                :src="player.avatar"
+                                :alt="player.name"
+                            />
                             <AvatarFallback
                                 class="bg-indigo-500 text-3xl font-semibold text-black dark:text-white"
                             >

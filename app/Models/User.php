@@ -21,6 +21,7 @@ class User extends Authenticatable
         'discord_id',
         'username',
         'email',
+        'avatar',
     ];
 
     /**

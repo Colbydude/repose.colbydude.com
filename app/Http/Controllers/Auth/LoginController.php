@@ -32,6 +32,7 @@ class LoginController extends Controller
             'username' => $discordUser->getNickname(),
             'email' => $discordUser->getEmail(),
             'discord_id' => $discordUser->getId(),
+            'avatar' => $discordUser->getAvatar(),
         ]);
 
         Auth::login($user);
