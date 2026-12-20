@@ -2,12 +2,12 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { CalendarDays, Rocket, Users } from '@lucide/vue';
 
+import ArchipelagoPageShell from '@/components/archipelago/ArchipelagoPageShell.vue';
 import GameBoxart from '@/components/archipelago/games/GameBoxart.vue';
+import PlayerAvatar from '@/components/archipelago/players/PlayerAvatar.vue';
 import CompletionTime from '@/components/archipelago/sessions/CompletionTime.vue';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Container from '@/components/ui/container/Container.vue';
 import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
 import { formatDate, formatDateTime } from '@/lib/utils';
 import { show as showGame } from '@/routes/archipelago/games';
@@ -40,10 +40,8 @@ defineProps<{
 <template>
     <Head title="Archipelago Session" />
     <ArchipelagoLayout>
-        <div
-            class="border-b border-indigo-400/10 bg-linear-to-br from-slate-100 via-slate-200 to-indigo-200 text-inherit dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950"
-        >
-            <Container class="pt-10 pb-10 sm:pb-12">
+        <ArchipelagoPageShell>
+            <template #header>
                 <p
                     class="text-xs font-bold tracking-[0.18em] text-indigo-700 uppercase dark:text-indigo-300"
                 >
@@ -71,10 +69,7 @@ defineProps<{
                         >{{ session.startedBy.name }}</Link
                     >
                 </p>
-            </Container>
-        </div>
-
-        <Container class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
+            </template>
             <section aria-labelledby="players-title">
                 <Card class="bg-transparent text-inherit">
                     <CardHeader>
@@ -116,16 +111,11 @@ defineProps<{
                                         <Badge variant="outline">{{ slot.status }}</Badge>
                                     </div>
                                     <div class="mt-3 flex items-center gap-2">
-                                        <Avatar class="size-8">
-                                            <AvatarImage
-                                                v-if="slot.player.avatar"
-                                                :src="slot.player.avatar"
-                                                :alt="slot.player.name"
-                                            />
-                                            <AvatarFallback>{{
-                                                slot.player.name.slice(0, 1).toUpperCase()
-                                            }}</AvatarFallback>
-                                        </Avatar>
+                                        <PlayerAvatar
+                                            :name="slot.player.name"
+                                            :src="slot.player.avatar"
+                                            class="size-8"
+                                        />
                                         <div class="min-w-0 text-sm">
                                             <Link
                                                 :href="showPlayer(slot.player.id).url"
@@ -212,6 +202,6 @@ defineProps<{
                     </Card>
                 </section>
             </div>
-        </Container>
+        </ArchipelagoPageShell>
     </ArchipelagoLayout>
 </template>

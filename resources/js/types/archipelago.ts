@@ -1,3 +1,11 @@
+export type RecentSession<TSlot> = {
+    id: string;
+    season: number | null;
+    startedAt: string | null;
+    finished: boolean;
+    slots: TSlot[];
+};
+
 export type ArchipelagoGameOption = {
     id: number;
     name: string;

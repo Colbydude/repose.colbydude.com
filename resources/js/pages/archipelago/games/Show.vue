@@ -1,38 +1,30 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { CalendarDays, Rocket, Users } from '@lucide/vue';
-import { ref, watch } from 'vue';
+import { Rocket, Users } from '@lucide/vue';
 
+import ArchipelagoPageShell from '@/components/archipelago/ArchipelagoPageShell.vue';
 import GameBoxart from '@/components/archipelago/games/GameBoxart.vue';
+import PlayerAvatar from '@/components/archipelago/players/PlayerAvatar.vue';
 import CompletionTime from '@/components/archipelago/sessions/CompletionTime.vue';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
+import RecentSessions from '@/components/archipelago/sessions/RecentSessions.vue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Container from '@/components/ui/container/Container.vue';
 import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
-import { formatDate } from '@/lib/utils';
 import { show as showPlayer } from '@/routes/archipelago/players';
-import { show as showSession } from '@/routes/archipelago/sessions';
+import type { RecentSession } from '@/types';
 
-const props = defineProps<{
+defineProps<{
     game: { id: number; name: string; boxartUrl: string | null; logoUrl: string | null };
     playerCount: number;
-    sessions: {
-        id: string;
-        season: number | null;
-        startedAt: string | null;
-        finished: boolean;
-        slots: {
-            id: number;
-            name: string;
-            status: string;
-            playerId: number;
-            playerName: string;
-            playerAvatar: string | null;
-            finishedAt: string | null;
-            elapsedTime: string | null;
-        }[];
-    }[];
+    sessions: RecentSession<{
+        id: number;
+        name: string;
+        status: string;
+        playerId: number;
+        playerName: string;
+        playerAvatar: string | null;
+        finishedAt: string | null;
+        elapsedTime: string | null;
+    }>[];
     topPlayers: { id: number; name: string; avatar: string | null; sessionCount: number }[];
 }>();
 </script>
@@ -40,10 +32,8 @@ const props = defineProps<{
 <template>
     <Head :title="`${game.name} Archipelago Game`" />
     <ArchipelagoLayout>
-        <div
-            class="border-b border-indigo-400/10 bg-linear-to-br from-slate-100 via-slate-200 to-indigo-200 text-inherit dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950"
-        >
-            <Container class="pt-10 pb-10 sm:pb-12">
+        <ArchipelagoPageShell>
+            <template #header>
                 <p
                     class="text-xs font-bold tracking-[0.18em] text-indigo-700 uppercase dark:text-indigo-300"
                 >
@@ -57,98 +47,32 @@ const props = defineProps<{
                         </h1>
                     </div>
                 </div>
-            </Container>
-        </div>
-
-        <Container class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
-            <section aria-labelledby="sessions-title">
-                <Card class="bg-transparent text-inherit">
-                    <CardHeader>
-                        <div class="flex items-center justify-between gap-4">
-                            <CardTitle id="sessions-title" class="text-xl"
-                                >Recent Sessions</CardTitle
+            </template>
+            <RecentSessions :sessions="sessions">
+                <template #default="{ slot }">
+                    <div class="flex min-w-0 items-center gap-3">
+                        <PlayerAvatar
+                            :name="slot.playerName"
+                            :src="slot.playerAvatar"
+                            class="size-10"
+                        />
+                        <div class="min-w-0">
+                            <Link
+                                :href="showPlayer(slot.playerId).url"
+                                class="font-medium wrap-break-word hover:underline"
+                                >{{ slot.playerName }}</Link
                             >
-                            <CalendarDays
-                                class="size-5 shrink-0 text-muted-foreground"
-                                aria-hidden="true"
+                            <span class="text-muted-foreground"> · {{ slot.name }}</span>
+                            <CompletionTime
+                                class="mt-1"
+                                :status="slot.status"
+                                :finished-at="slot.finishedAt"
+                                :elapsed-time="slot.elapsedTime"
                             />
                         </div>
-                    </CardHeader>
-                    <CardContent>
-                        <p
-                            v-if="sessions.length === 0"
-                            class="rounded-lg border border-dashed p-6 text-sm text-muted-foreground"
-                        >
-                            No sessions played yet.
-                        </p>
-                        <ul v-else class="divide-y divide-gray-200 dark:divide-white/10">
-                            <li
-                                v-for="session in sessions"
-                                :key="session.id"
-                                class="py-5 first:pt-0 last:pb-0"
-                            >
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div>
-                                        <Link
-                                            :href="showSession(session.id).url"
-                                            class="font-semibold hover:underline"
-                                        >
-                                            {{
-                                                session.season !== null
-                                                    ? `Season ${session.season}`
-                                                    : 'Unranked Session'
-                                            }}
-                                        </Link>
-                                        <p class="mt-1 text-sm text-muted-foreground">
-                                            {{ formatDate(session.startedAt) }}
-                                        </p>
-                                    </div>
-                                    <Badge variant="outline">{{
-                                        session.finished ? 'Finished' : 'In Progress'
-                                    }}</Badge>
-                                </div>
-                                <ul class="mt-4 space-y-2">
-                                    <li
-                                        v-for="slot in session.slots"
-                                        :key="slot.id"
-                                        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg bg-card px-3 py-2 text-sm text-card-foreground"
-                                    >
-                                        <div class="flex min-w-0 items-center gap-3">
-                                            <Avatar class="size-10">
-                                                <AvatarImage
-                                                    v-if="slot.playerAvatar"
-                                                    :src="slot.playerAvatar"
-                                                    :alt="slot.playerName"
-                                                />
-                                                <AvatarFallback>{{
-                                                    slot.playerName.slice(0, 1).toUpperCase()
-                                                }}</AvatarFallback>
-                                            </Avatar>
-                                            <div class="min-w-0">
-                                                <Link
-                                                    :href="showPlayer(slot.playerId).url"
-                                                    class="font-medium wrap-break-word hover:underline"
-                                                    >{{ slot.playerName }}</Link
-                                                >
-                                                <span class="text-muted-foreground">
-                                                    · {{ slot.name }}</span
-                                                >
-                                                <CompletionTime
-                                                    class="mt-1"
-                                                    :status="slot.status"
-                                                    :finished-at="slot.finishedAt"
-                                                    :elapsed-time="slot.elapsedTime"
-                                                />
-                                            </div>
-                                        </div>
-                                        <span class="text-muted-foreground">{{ slot.status }}</span>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </CardContent>
-                </Card>
-            </section>
+                    </div>
+                </template>
+            </RecentSessions>
 
             <div class="space-y-6">
                 <section aria-labelledby="overview-title">
@@ -190,16 +114,11 @@ const props = defineProps<{
                                     :key="player.id"
                                     class="flex items-center gap-3 py-4 first:pt-0 last:pb-0"
                                 >
-                                    <Avatar class="size-10">
-                                        <AvatarImage
-                                            v-if="player.avatar"
-                                            :src="player.avatar"
-                                            :alt="player.name"
-                                        />
-                                        <AvatarFallback>{{
-                                            player.name.slice(0, 1).toUpperCase()
-                                        }}</AvatarFallback>
-                                    </Avatar>
+                                    <PlayerAvatar
+                                        :name="player.name"
+                                        :src="player.avatar"
+                                        class="size-10"
+                                    />
                                     <div class="min-w-0">
                                         <Link
                                             :href="showPlayer(player.id).url"
@@ -217,6 +136,6 @@ const props = defineProps<{
                     </Card>
                 </section>
             </div>
-        </Container>
+        </ArchipelagoPageShell>
     </ArchipelagoLayout>
 </template>

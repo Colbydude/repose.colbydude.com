@@ -6,7 +6,7 @@ import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
 </script>
 
 <template>
-    <Head title="Archipelago profile" />
+    <Head title="Archipelago Profile" />
     <ArchipelagoLayout>
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <Card class="mx-auto max-w-xl">
@@ -18,7 +18,7 @@ import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
                 </CardHeader>
                 <CardContent>
                     <a
-                        href=""
+                        href="/"
                         class="text-sm font-medium text-primary underline underline-offset-4"
                     >
                         Return Home
