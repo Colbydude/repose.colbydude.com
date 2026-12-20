@@ -69,7 +69,7 @@ class ArchipelagoProfileController extends Controller
             'player' => [
                 'id' => $player->id,
                 'name' => $player->discord_username,
-                'avatar' => $player->user->avatar,
+                'avatar' => $player->user?->avatar,
             ],
             'sessionCount' => $player->sessions()->distinct()->count('archipelago_sessions.id'),
             'gameCount' => (clone $games)->count('archipelago_games.id'),

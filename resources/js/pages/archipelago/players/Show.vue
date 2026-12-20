@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { CalendarDays, Gamepad2, Rocket } from '@lucide/vue';
 
 import GameBoxart from '@/components/archipelago/games/GameBoxart.vue';
@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
 import { formatDate } from '@/lib/utils';
 import Container from '@/components/ui/container/Container.vue';
+import { show as showGame } from '@/routes/archipelago/games';
 
 defineProps<{
     player: { id: number; name: string; avatar: string | null };
@@ -77,11 +78,19 @@ defineProps<{
                                 :key="game.id"
                                 class="flex min-w-0 flex-col items-start gap-2 sm:flex-row"
                             >
-                                <GameBoxart :src="game.boxartUrl" class="aspect-2/3 w-12 sm:w-16" />
+                                <Link :href="showGame(game.id).url" :aria-label="game.name">
+                                    <GameBoxart
+                                        :src="game.boxartUrl"
+                                        class="aspect-2/3 w-12 sm:w-16"
+                                    />
+                                </Link>
                                 <div class="min-w-0">
-                                    <p class="text-sm font-semibold wrap-break-word">
+                                    <Link
+                                        :href="showGame(game.id).url"
+                                        class="text-sm font-semibold wrap-break-word hover:underline"
+                                    >
                                         {{ game.name }}
-                                    </p>
+                                    </Link>
                                     <p class="mt-1 text-xs text-muted-foreground">
                                         {{ game.sessionCount }}
                                         {{ game.sessionCount === 1 ? 'session' : 'sessions' }}
@@ -216,11 +225,16 @@ defineProps<{
                                     :key="game.id"
                                     class="flex items-start gap-3 py-4 first:pt-0 last:pb-0"
                                 >
-                                    <GameBoxart :src="game.boxartUrl" class="h-15 w-10" />
+                                    <Link :href="showGame(game.id).url" :aria-label="game.name">
+                                        <GameBoxart :src="game.boxartUrl" class="h-15 w-10" />
+                                    </Link>
                                     <div class="min-w-0">
-                                        <p class="text-sm font-semibold wrap-break-word">
+                                        <Link
+                                            :href="showGame(game.id).url"
+                                            class="text-sm font-semibold wrap-break-word hover:underline"
+                                        >
                                             {{ game.name }}
-                                        </p>
+                                        </Link>
                                         <p class="mt-1 text-xs text-muted-foreground">
                                             Played {{ formatDate(game.lastPlayedAt) }}
                                         </p>

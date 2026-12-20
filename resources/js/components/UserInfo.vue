@@ -19,7 +19,7 @@ const showAvatar = computed(() => props.user.avatar && props.user.avatar !== '')
 <template>
     <Avatar class="size-8">
         <AvatarImage v-if="showAvatar" :src="user.avatar!" :alt="user.username" />
-        <AvatarFallback class="bg-indigo-500 text-black dark:text-white">
+        <AvatarFallback>
             {{ user.username.slice(0, 1).toUpperCase() }}
         </AvatarFallback>
     </Avatar>

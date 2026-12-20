@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArchipelagoGameAssociationController;
+use App\Http\Controllers\ArchipelagoGameController;
 use App\Http\Controllers\ArchipelagoProfileController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
@@ -22,6 +23,7 @@ Route::middleware('auth')->group(function () {
         Route::get('archipelago/games/steamgrid-search', [ArchipelagoGameAssociationController::class, 'search'])->name('archipelago.games.steamgrid-search');
         Route::post('archipelago/games/{game}/associate', [ArchipelagoGameAssociationController::class, 'associate'])->name('archipelago.games.associate.update');
     });
+    Route::get('archipelago/games/{game}', [ArchipelagoGameController::class, 'show'])->name('archipelago.games.show');
 
     Route::get('secret-santa', [SecretSantaController::class, 'index'])->name('secret-santa.index');
     Route::get('secret-santa/opt-in', [SecretSantaController::class, 'getOptIn'])->name('secret-santa.opt-in.get');

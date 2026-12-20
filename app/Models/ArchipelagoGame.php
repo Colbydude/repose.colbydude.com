@@ -35,4 +35,40 @@ class ArchipelagoGame extends Model
             return $storage->exists($path) ? $storage->url($path) : null;
         });
     }
+
+    /**
+     * @return Attribute<string|null, never>
+     */
+    protected function iconUrl(): Attribute
+    {
+        return Attribute::get(function (): ?string {
+            if (! $this->steamgrid_id) {
+                return null;
+            }
+
+            $path = "icons/{$this->steamgrid_id}.png";
+            /** @var FilesystemAdapter $storage */
+            $storage = Storage::disk('public');
+
+            return $storage->exists($path) ? $storage->url($path) : null;
+        });
+    }
+
+    /**
+     * @return Attribute<string|null, never>
+     */
+    protected function logoUrl(): Attribute
+    {
+        return Attribute::get(function (): ?string {
+            if (! $this->steamgrid_id) {
+                return null;
+            }
+
+            $path = "logos/{$this->steamgrid_id}.png";
+            /** @var FilesystemAdapter $storage */
+            $storage = Storage::disk('public');
+
+            return $storage->exists($path) ? $storage->url($path) : null;
+        });
+    }
 }
