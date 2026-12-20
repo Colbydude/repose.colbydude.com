@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\ArchipelagoPlayer;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -41,6 +42,9 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'isOwnProfile' => fn () => ($player = $request->route('player')) instanceof ArchipelagoPlayer
+                && $request->user() !== null
+                && $request->user()->discord_id === $player->discord_id,
             'status' => fn () => $request->session()->get('status'),
         ];
     }

@@ -6,6 +6,13 @@ export type RecentSession<TSlot> = {
     slots: TSlot[];
 };
 
+export type RecentGame = {
+    id: number;
+    name: string;
+    boxartUrl: string | null;
+    lastPlayedAt: string | null;
+};
+
 export type ArchipelagoGameOption = {
     id: number;
     name: string;

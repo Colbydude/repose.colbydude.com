@@ -40,17 +40,7 @@ class ArchipelagoProfileController extends Controller
             ->limit(5)
             ->get();
 
-        $gameActivity = $player->sessionPlayers()
-            ->join('archipelago_sessions', 'archipelago_sessions.id', '=', 'archipelago_session_players.session_id')
-            ->join('archipelago_player_games', 'archipelago_player_games.id', '=', 'archipelago_session_players.game_id')
-            ->select('archipelago_player_games.game_id')
-            ->selectRaw('MAX(archipelago_sessions.created_at) as last_played_at')
-            ->selectRaw('COUNT(DISTINCT archipelago_sessions.id) as session_count')
-            ->groupBy('archipelago_player_games.game_id');
-
-        $games = ArchipelagoGame::query()
-            ->joinSub($gameActivity->getQuery(), 'activity', 'activity.game_id', '=', 'archipelago_games.id')
-            ->select('archipelago_games.*', 'activity.last_played_at', 'activity.session_count');
+        $games = $player->playedGames();
 
         $recentGames = (clone $games)
             ->orderByDesc('activity.last_played_at')

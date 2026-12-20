@@ -3,7 +3,6 @@ import { Link, usePage } from '@inertiajs/vue3';
 import { ChevronDown, LogOut, Settings } from '@lucide/vue';
 import { computed } from 'vue';
 
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -14,6 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { login, logout } from '@/routes';
 import { edit as settings } from '@/routes/appearance';
+
 import UserInfo from './UserInfo.vue';
 
 const page = usePage();
@@ -26,7 +26,7 @@ const user = computed(() => page.props.auth.user);
             <DropdownMenuTrigger as-child>
                 <button
                     type="button"
-                    class="flex items-center gap-2 rounded-md text-sm font-medium text-slate-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-400"
+                    class="flex items-center gap-2 rounded-md text-sm font-medium text-slate-700 transition hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 dark:text-slate-300 dark:hover:text-white dark:focus-visible:outline-indigo-400"
                     aria-label="Open user menu"
                 >
                     <UserInfo :user="user" />
@@ -54,7 +54,10 @@ const user = computed(() => page.props.auth.user);
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
-        <a v-else :href="login().url" class="text-sm font-medium text-slate-300 hover:text-white"
+        <a
+            v-else
+            :href="login().url"
+            class="text-sm font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
             >Login</a
         >
     </div>

@@ -7,11 +7,22 @@ use App\Models\ArchipelagoPlayer;
 use App\Models\ArchipelagoSession;
 use App\Models\ArchipelagoSessionPlayer;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ArchipelagoGameController extends Controller
 {
+    public function index(): Response
+    {
+        return $this->renderIndex(ArchipelagoGame::query());
+    }
+
+    public function playerIndex(ArchipelagoPlayer $player): Response
+    {
+        return $this->renderIndex($player->playedGames(), $player);
+    }
+
     public function show(ArchipelagoGame $game): Response
     {
         $matchingSlots = fn ($query) => $query->whereHas('game', fn ($query) => $query->where('game_id', $game->id));
@@ -76,6 +87,25 @@ class ArchipelagoGameController extends Controller
                 'avatar' => $player->user?->avatar,
                 'sessionCount' => (int) $player->getAttribute('session_count'),
             ]),
+        ]);
+    }
+
+    /**
+     * @param  Builder<ArchipelagoGame>  $games
+     */
+    private function renderIndex(Builder $games, ?ArchipelagoPlayer $player = null): Response
+    {
+        return Inertia::render('archipelago/games/Index', [
+            'player' => $player ? ['id' => $player->id, 'name' => $player->discord_username] : null,
+            'games' => $games
+                ->orderByRaw("COALESCE(NULLIF(archipelago_games.official_name, ''), archipelago_games.archipelago_name)")
+                ->orderBy('archipelago_games.id')
+                ->get()
+                ->map(fn (ArchipelagoGame $game) => [
+                    'id' => $game->id,
+                    'name' => $game->official_name ?: $game->archipelago_name,
+                    'boxartUrl' => $game->boxart_url,
+                ]),
         ]);
     }
 }
