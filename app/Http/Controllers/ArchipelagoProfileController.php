@@ -34,7 +34,7 @@ class ArchipelagoProfileController extends Controller
     {
         $recentSessions = $player->sessions()
             ->distinct()
-            ->with(['players' => fn ($query) => $query->where('player_id', $player->id)->with('game.game')])
+            ->with(['players' => fn ($query) => $query->chaperone('session')->where('player_id', $player->id)->with('game.game')])
             ->orderByDesc('archipelago_sessions.created_at')
             ->orderByDesc('archipelago_sessions.id')
             ->limit(5)
@@ -82,8 +82,11 @@ class ArchipelagoProfileController extends Controller
                     'id' => $slot->id,
                     'name' => $slot->slot,
                     'status' => $slot->status,
+                    'gameId' => $slot->game->game->id,
                     'game' => $slot->game->game->official_name ?: $slot->game->name,
                     'boxartUrl' => $slot->game->game->boxart_url,
+                    'finishedAt' => $slot->finished_at ? Carbon::parse($slot->finished_at)->toISOString() : null,
+                    'elapsedTime' => $slot->elapsed_time,
                 ]),
             ]),
             'games' => $recentGames->map(fn (ArchipelagoGame $game) => [

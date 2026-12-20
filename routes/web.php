@@ -3,6 +3,7 @@
 use App\Http\Controllers\ArchipelagoGameAssociationController;
 use App\Http\Controllers\ArchipelagoGameController;
 use App\Http\Controllers\ArchipelagoProfileController;
+use App\Http\Controllers\ArchipelagoSessionController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SecretSantaController;
@@ -17,6 +18,7 @@ Route::get('login/callback', [LoginController::class, 'handleProviderCallback'])
 Route::middleware('auth')->group(function () {
     Route::get('archipelago/profile', [ArchipelagoProfileController::class, 'mine'])->name('archipelago.profile');
     Route::get('archipelago/players/{player}', [ArchipelagoProfileController::class, 'show'])->name('archipelago.players.show');
+    Route::get('archipelago/sessions/{session}', [ArchipelagoSessionController::class, 'show'])->name('archipelago.sessions.show');
 
     Route::middleware(EnsureDiscordAdmin::class)->group(function () {
         Route::get('archipelago/games/associate', [ArchipelagoGameAssociationController::class, 'index'])->name('archipelago.games.associate');

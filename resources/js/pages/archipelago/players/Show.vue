@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import { CalendarDays, Gamepad2, Rocket } from '@lucide/vue';
 
 import GameBoxart from '@/components/archipelago/games/GameBoxart.vue';
+import CompletionTime from '@/components/archipelago/sessions/CompletionTime.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,6 +11,7 @@ import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
 import { formatDate } from '@/lib/utils';
 import Container from '@/components/ui/container/Container.vue';
 import { show as showGame } from '@/routes/archipelago/games';
+import { show as showSession } from '@/routes/archipelago/sessions';
 
 defineProps<{
     player: { id: number; name: string; avatar: string | null };
@@ -24,8 +26,11 @@ defineProps<{
             id: number;
             name: string;
             status: string;
+            gameId: number;
             game: string;
             boxartUrl: string | null;
+            finishedAt: string | null;
+            elapsedTime: string | null;
         }[];
     }[];
     games: { id: number; name: string; boxartUrl: string | null; lastPlayedAt: string | null }[];
@@ -134,13 +139,16 @@ defineProps<{
                             >
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
-                                        <p class="font-semibold">
+                                        <Link
+                                            :href="showSession(session.id).url"
+                                            class="font-semibold hover:underline"
+                                        >
                                             {{
                                                 session.season !== null
                                                     ? `Season ${session.season}`
                                                     : 'Unranked Session'
                                             }}
-                                        </p>
+                                        </Link>
                                         <p class="mt-1 text-sm text-muted-foreground">
                                             {{ formatDate(session.startedAt) }}
                                         </p>
@@ -155,15 +163,33 @@ defineProps<{
                                         :key="slot.id"
                                         class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg bg-card px-3 py-2 text-sm text-card-foreground"
                                     >
-                                        <span class="flex min-w-0 items-center gap-3">
-                                            <GameBoxart :src="slot.boxartUrl" class="h-12 w-8" />
-                                            <span
-                                                ><span class="font-medium">{{ slot.game }}</span
-                                                ><span class="text-muted-foreground">
-                                                    · {{ slot.name }}</span
-                                                ></span
+                                        <div class="flex min-w-0 items-center gap-3">
+                                            <Link
+                                                :href="showGame(slot.gameId).url"
+                                                :aria-label="slot.game"
                                             >
-                                        </span>
+                                                <GameBoxart
+                                                    :src="slot.boxartUrl"
+                                                    class="h-12 w-8"
+                                                />
+                                            </Link>
+                                            <div class="min-w-0">
+                                                <Link
+                                                    :href="showGame(slot.gameId).url"
+                                                    class="font-medium wrap-break-word hover:underline"
+                                                    >{{ slot.game }}</Link
+                                                >
+                                                <span class="text-muted-foreground">
+                                                    · {{ slot.name }}</span
+                                                >
+                                                <CompletionTime
+                                                    class="mt-1"
+                                                    :status="slot.status"
+                                                    :finished-at="slot.finishedAt"
+                                                    :elapsed-time="slot.elapsedTime"
+                                                />
+                                            </div>
+                                        </div>
                                         <span class="text-muted-foreground">{{ slot.status }}</span>
                                     </li>
                                 </ul>

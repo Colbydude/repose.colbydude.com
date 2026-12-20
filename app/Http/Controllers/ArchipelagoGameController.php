@@ -6,6 +6,7 @@ use App\Models\ArchipelagoGame;
 use App\Models\ArchipelagoPlayer;
 use App\Models\ArchipelagoSession;
 use App\Models\ArchipelagoSessionPlayer;
+use Carbon\Carbon;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,7 +18,7 @@ class ArchipelagoGameController extends Controller
 
         $sessions = ArchipelagoSession::query()
             ->whereHas('players', $matchingSlots)
-            ->with(['players' => fn ($query) => $matchingSlots($query)->with('player')])
+            ->with(['players' => fn ($query) => $matchingSlots($query->chaperone('session'))->with('player.user')])
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->limit(5)
@@ -64,6 +65,9 @@ class ArchipelagoGameController extends Controller
                     'status' => $slot->status,
                     'playerId' => $slot->player->id,
                     'playerName' => $slot->player->discord_username,
+                    'playerAvatar' => $slot->player->user?->avatar,
+                    'finishedAt' => $slot->finished_at ? Carbon::parse($slot->finished_at)->toISOString() : null,
+                    'elapsedTime' => $slot->elapsed_time,
                 ]),
             ]),
             'topPlayers' => $topPlayers->map(fn (ArchipelagoPlayer $player) => [

@@ -4,6 +4,7 @@ import { CalendarDays, Rocket, Users } from '@lucide/vue';
 import { ref, watch } from 'vue';
 
 import GameBoxart from '@/components/archipelago/games/GameBoxart.vue';
+import CompletionTime from '@/components/archipelago/sessions/CompletionTime.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,6 +12,7 @@ import Container from '@/components/ui/container/Container.vue';
 import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
 import { formatDate } from '@/lib/utils';
 import { show as showPlayer } from '@/routes/archipelago/players';
+import { show as showSession } from '@/routes/archipelago/sessions';
 
 const props = defineProps<{
     game: { id: number; name: string; boxartUrl: string | null; logoUrl: string | null };
@@ -20,7 +22,16 @@ const props = defineProps<{
         season: number | null;
         startedAt: string | null;
         finished: boolean;
-        slots: { id: number; name: string; status: string; playerId: number; playerName: string }[];
+        slots: {
+            id: number;
+            name: string;
+            status: string;
+            playerId: number;
+            playerName: string;
+            playerAvatar: string | null;
+            finishedAt: string | null;
+            elapsedTime: string | null;
+        }[];
     }[];
     topPlayers: { id: number; name: string; avatar: string | null; sessionCount: number }[];
 }>();
@@ -33,6 +44,11 @@ const props = defineProps<{
             class="border-b border-indigo-400/10 bg-linear-to-br from-slate-100 via-slate-200 to-indigo-200 text-inherit dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950"
         >
             <Container class="pt-10 pb-10 sm:pb-12">
+                <p
+                    class="text-xs font-bold tracking-[0.18em] text-indigo-700 uppercase dark:text-indigo-300"
+                >
+                    Archipelago Game
+                </p>
                 <div class="mt-6 flex items-center gap-5">
                     <GameBoxart :src="game.boxartUrl" class="aspect-2/3 w-24 shadow-xl sm:w-32" />
                     <div class="min-w-0">
@@ -73,13 +89,16 @@ const props = defineProps<{
                             >
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
-                                        <p class="font-semibold">
+                                        <Link
+                                            :href="showSession(session.id).url"
+                                            class="font-semibold hover:underline"
+                                        >
                                             {{
                                                 session.season !== null
                                                     ? `Season ${session.season}`
                                                     : 'Unranked Session'
                                             }}
-                                        </p>
+                                        </Link>
                                         <p class="mt-1 text-sm text-muted-foreground">
                                             {{ formatDate(session.startedAt) }}
                                         </p>
@@ -94,16 +113,34 @@ const props = defineProps<{
                                         :key="slot.id"
                                         class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg bg-card px-3 py-2 text-sm text-card-foreground"
                                     >
-                                        <span>
-                                            <Link
-                                                :href="showPlayer(slot.playerId).url"
-                                                class="font-medium hover:underline"
-                                                >{{ slot.playerName }}</Link
-                                            >
-                                            <span class="text-muted-foreground">
-                                                · {{ slot.name }}</span
-                                            >
-                                        </span>
+                                        <div class="flex min-w-0 items-center gap-3">
+                                            <Avatar class="size-10">
+                                                <AvatarImage
+                                                    v-if="slot.playerAvatar"
+                                                    :src="slot.playerAvatar"
+                                                    :alt="slot.playerName"
+                                                />
+                                                <AvatarFallback>{{
+                                                    slot.playerName.slice(0, 1).toUpperCase()
+                                                }}</AvatarFallback>
+                                            </Avatar>
+                                            <div class="min-w-0">
+                                                <Link
+                                                    :href="showPlayer(slot.playerId).url"
+                                                    class="font-medium wrap-break-word hover:underline"
+                                                    >{{ slot.playerName }}</Link
+                                                >
+                                                <span class="text-muted-foreground">
+                                                    · {{ slot.name }}</span
+                                                >
+                                                <CompletionTime
+                                                    class="mt-1"
+                                                    :status="slot.status"
+                                                    :finished-at="slot.finishedAt"
+                                                    :elapsed-time="slot.elapsedTime"
+                                                />
+                                            </div>
+                                        </div>
                                         <span class="text-muted-foreground">{{ slot.status }}</span>
                                     </li>
                                 </ul>

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\ElapsedTime;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -15,6 +17,14 @@ class ArchipelagoSessionPlayer extends Model
         'status',
         'finished_at',
     ];
+
+    /**
+     * @return Attribute<string|null, never>
+     */
+    protected function elapsedTime(): Attribute
+    {
+        return Attribute::get(fn (): ?string => ElapsedTime::format($this->session?->created_at, $this->finished_at));
+    }
 
     /**
      * @return BelongsTo<ArchipelagoPlayerGame, $this>
