@@ -15,12 +15,14 @@ class ArchipelagoGameAssociationController extends Controller
     /**
      * Perform the association after selecting a game from SteamGridDB.
      */
-    public function associate(Request $request, ArchipelagoGame $game): RedirectResponse
+    public function associate(Request $request, ArchipelagoGame $game, SteamGridDBAPIService $steamGridDB): RedirectResponse
     {
         $validated = $request->validate([
             'steamgrid_id' => ['required', 'integer', 'min:1'],
             'official_name' => ['required', 'string', 'max:255'],
         ]);
+
+        $steamGridDB->downloadImagesForGame((string) $validated['steamgrid_id']);
 
         $game->steamgrid_id = (string) $validated['steamgrid_id'];
         $game->official_name = $validated['official_name'];

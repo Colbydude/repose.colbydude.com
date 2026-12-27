@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
 class SteamGridDBAPIService
@@ -30,16 +31,34 @@ class SteamGridDBAPIService
     {
         // Download Boxart Grid.
         $boxarts = $this->getGrids($gameId, ['dimensions' => '600x900']);
-        Http::sink(storage_path("app/public/boxarts/{$gameId}.png"))->get($boxarts[0]['url']);
-        Http::sink(storage_path("app/public/boxarts/{$gameId}-thumb.png"))->get($boxarts[0]['thumb']);
+
+        if ($boxarts->count() > 0) {
+            $this->downloadImage($boxarts[0]['url'], "boxarts/{$gameId}.png");
+            $this->downloadImage($boxarts[0]['thumb'], "boxarts/{$gameId}-thumb.png");
+        }
 
         // Download Logo.
         $logos = $this->getLogos($gameId);
-        Http::sink(storage_path("app/public/logos/{$gameId}.png"))->get($logos[0]['url']);
+
+        if ($logos->count() > 0) {
+            $this->downloadImage($logos[0]['url'], "logos/{$gameId}.png");
+        }
 
         // Download Icon.
         $icons = $this->getIcons($gameId);
-        Http::sink(storage_path("app/public/icons/{$gameId}.png"))->get($icons[0]['url']);
+
+        if ($icons->count() > 0) {
+            $this->downloadImage($icons[0]['url'], "icons/{$gameId}.png");
+        }
+    }
+
+    private function downloadImage(string $url, string $path): void
+    {
+        $image = Http::get($url)->throw()->body();
+
+        if (! Storage::disk('public')->put($path, $image)) {
+            throw new RuntimeException("Failed to save SteamGridDB image: {$path}");
+        }
     }
 
     /**
