@@ -8,14 +8,15 @@ use App\Models\ArchipelagoSession;
 use App\Models\ArchipelagoSessionPlayer;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ArchipelagoGameController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
-        return $this->renderIndex(ArchipelagoGame::query());
+        return $this->renderIndex(ArchipelagoGame::query(), canAssociateGames: $request->user()->isDiscordAdmin());
     }
 
     public function playerIndex(ArchipelagoPlayer $player): Response
@@ -23,7 +24,7 @@ class ArchipelagoGameController extends Controller
         return $this->renderIndex($player->playedGames(), $player);
     }
 
-    public function show(ArchipelagoGame $game): Response
+    public function show(Request $request, ArchipelagoGame $game): Response
     {
         $matchingSlots = fn ($query) => $query->whereHas('game', fn ($query) => $query->where('game_id', $game->id));
 
@@ -64,6 +65,7 @@ class ArchipelagoGameController extends Controller
                 'boxartUrl' => $game->boxart_url,
                 'logoUrl' => $game->logo_url,
             ],
+            'canEditArtwork' => $request->user()->isDiscordAdmin(),
             'playerCount' => $playerCount,
             'sessions' => $sessions->map(fn (ArchipelagoSession $session) => [
                 'id' => $session->id,
@@ -93,10 +95,11 @@ class ArchipelagoGameController extends Controller
     /**
      * @param  Builder<ArchipelagoGame>  $games
      */
-    private function renderIndex(Builder $games, ?ArchipelagoPlayer $player = null): Response
+    private function renderIndex(Builder $games, ?ArchipelagoPlayer $player = null, bool $canAssociateGames = false): Response
     {
         return Inertia::render('archipelago/games/Index', [
             'player' => $player ? ['id' => $player->id, 'name' => $player->discord_username] : null,
+            'canAssociateGames' => $canAssociateGames,
             'games' => $games
                 ->orderByRaw("COALESCE(NULLIF(archipelago_games.official_name, ''), archipelago_games.archipelago_name)")
                 ->orderBy('archipelago_games.id')

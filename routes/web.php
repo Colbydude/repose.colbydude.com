@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArchipelagoGameArtworkController;
 use App\Http\Controllers\ArchipelagoGameAssociationController;
 use App\Http\Controllers\ArchipelagoGameController;
 use App\Http\Controllers\ArchipelagoProfileController;
@@ -20,6 +21,9 @@ Route::middleware('auth')->group(function () {
         Route::get('archipelago/games/associate', [ArchipelagoGameAssociationController::class, 'index'])->name('archipelago.games.associate');
         Route::get('archipelago/games/steamgrid-search', [ArchipelagoGameAssociationController::class, 'search'])->name('archipelago.games.steamgrid-search');
         Route::post('archipelago/games/{game}/associate', [ArchipelagoGameAssociationController::class, 'associate'])->name('archipelago.games.associate.update');
+        Route::get('archipelago/games/{game}/artwork', [ArchipelagoGameArtworkController::class, 'edit'])->name('archipelago.games.artwork.edit');
+        Route::post('archipelago/games/{game}/artwork', [ArchipelagoGameArtworkController::class, 'update'])->name('archipelago.games.artwork.update');
+        Route::get('archipelago/games/{game}/artwork/results', [ArchipelagoGameArtworkController::class, 'results'])->name('archipelago.games.artwork.results');
     });
 
     Route::get('archipelago/games', [ArchipelagoGameController::class, 'index'])->name('archipelago.games.index');

@@ -46,4 +46,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isDiscordAdmin(): bool
+    {
+        return in_array($this->discord_id, config('services.discord.admin_ids', []), true);
+    }
 }

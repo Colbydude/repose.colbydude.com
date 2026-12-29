@@ -2,13 +2,15 @@
 import { Head, Link } from '@inertiajs/vue3';
 
 import GameBoxart from '@/components/archipelago/games/GameBoxart.vue';
+import { buttonVariants } from '@/components/ui/button';
 import Container from '@/components/ui/container/Container.vue';
 import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
-import { show as showGame } from '@/routes/archipelago/games';
+import { associate, show as showGame } from '@/routes/archipelago/games';
 import { show as showPlayer } from '@/routes/archipelago/players';
 
 defineProps<{
     player: { id: number; name: string } | null;
+    canAssociateGames: boolean;
     games: { id: number; name: string; boxartUrl: string | null }[];
 }>();
 </script>
@@ -27,6 +29,13 @@ defineProps<{
                     class="mt-3 inline-block text-sm text-muted-foreground hover:underline"
                 >
                     Back to {{ player.name }}'s profile
+                </Link>
+                <Link
+                    v-if="canAssociateGames"
+                    :href="associate().url"
+                    :class="buttonVariants({ variant: 'outline', size: 'sm', class: 'mt-4' })"
+                >
+                    Associate games
                 </Link>
             </header>
 

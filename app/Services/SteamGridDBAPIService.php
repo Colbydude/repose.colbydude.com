@@ -52,7 +52,7 @@ class SteamGridDBAPIService
         }
     }
 
-    private function downloadImage(string $url, string $path): void
+    public function downloadImage(string $url, string $path): void
     {
         $image = Http::get($url)->throw()->body();
 
@@ -102,6 +102,21 @@ class SteamGridDBAPIService
     public function getLogos(string $gameId, ?array $query = null): Collection
     {
         return $this->getData("{$this->baseUri}/logos/game/{$gameId}", $query);
+    }
+
+    /**
+     * @return Collection<array-key, array<array-key, mixed>>
+     */
+    public function getArtwork(string $gameId, string $type, int $page): Collection
+    {
+        $query = ['page' => $page, 'limit' => 50];
+
+        return match ($type) {
+            'boxart' => $this->getGrids($gameId, [...$query, 'dimensions' => '600x900']),
+            'logo' => $this->getLogos($gameId, $query),
+            'icon' => $this->getIcons($gameId, $query),
+            default => throw new \InvalidArgumentException('Invalid artwork type.'),
+        };
     }
 
     /**

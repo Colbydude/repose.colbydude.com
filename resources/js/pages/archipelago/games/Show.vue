@@ -8,13 +8,16 @@ import PlayerAvatar from '@/components/archipelago/players/PlayerAvatar.vue';
 import CompletionTime from '@/components/archipelago/sessions/CompletionTime.vue';
 import RecentSessions from '@/components/archipelago/sessions/RecentSessions.vue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { buttonVariants } from '@/components/ui/button';
 import ArchipelagoLayout from '@/layouts/ArchipelagoLayout.vue';
+import { edit as editArtwork } from '@/routes/archipelago/games/artwork';
 import { show as showPlayer } from '@/routes/archipelago/players';
 import type { RecentSession } from '@/types';
 
 defineProps<{
     game: { id: number; name: string; boxartUrl: string | null; logoUrl: string | null };
     playerCount: number;
+    canEditArtwork: boolean;
     sessions: RecentSession<{
         id: number;
         name: string;
@@ -45,6 +48,15 @@ defineProps<{
                         <h1 class="text-3xl font-bold tracking-tight wrap-break-word sm:text-4xl">
                             {{ game.name }}
                         </h1>
+                        <Link
+                            v-if="canEditArtwork"
+                            :href="editArtwork(game.id).url"
+                            :class="
+                                buttonVariants({ variant: 'outline', size: 'sm', class: 'mt-4' })
+                            "
+                        >
+                            Edit artwork
+                        </Link>
                     </div>
                 </div>
             </template>
